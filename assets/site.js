@@ -107,8 +107,8 @@
       colorClass: "cam-crit",
       verdict: "ATENÇÃO NECESSÁRIA",
       stateClass: "agent-state-warn",
-      summary: "Pessoa com o rosto oculto aproximando-se do perímetro.",
-      detect: "Rosto oculto + aproximação",
+      summary: "Pessoa de capuz mexendo na porta.",
+      detect: "Pessoa + porta",
       zone: "82%",
       action: "Local · 43 ms · imagem privada"
     },
@@ -160,8 +160,8 @@
         colorClass: "cam-crit",
         verdict: "ATTENTION NEEDED",
         stateClass: "agent-state-warn",
-        summary: "Person with a hidden face approaching the perimeter.",
-        detect: "Hidden face + approach",
+        summary: "Hooded person tampering with the door.",
+        detect: "Person + door",
         zone: "82%",
         action: "Local · 43 ms · private image"
       },
@@ -371,8 +371,31 @@
     render();
   }
 
+  // Vídeo para condomínios e empresas: botão grande sobre a capa. Sem JS, o
+  // player fica com os controles nativos do HTML.
+  function promoVideo() {
+    var box = document.getElementById("promoVideo");
+    if (!box) return;
+    var video = box.querySelector("video");
+    var btn = box.querySelector(".promo-play");
+    video.controls = false;
+    btn.hidden = false;
+    function start() {
+      btn.hidden = true;
+      video.controls = true;
+    }
+    btn.addEventListener("click", function () {
+      start();
+      video.focus();
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { /* os controles nativos já estão à mostra */ });
+    });
+    video.addEventListener("play", start);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setYear();
+    promoVideo();
     menu();
     activeNav();
     locationsCalc();
